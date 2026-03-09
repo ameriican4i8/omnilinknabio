@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "link-na-bio",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "/Users/evertonsilva/Documents/Projeto Site Omni/omni link na bio", "-l", "3456"],
+      "port": 3456
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMNI | Inteligência Comercial</title>
+    <meta name="description" content="Transforme seu negócio com Inteligência Artificial. Soluções sob medida para médicos, clínicas, advogados e empresas.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@200;400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lime: { 400: '#ccff00' },
+                        emerald: { 500: '#10b981' },
+                        soft: '#ebebeb',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --accent-lime: #ccff00;
+            --accent-emerald: #10b981;
+            --accent-soft: #ebebeb;
+        }
+
+        /* Animations */
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(204, 255, 0, 0.15); }
+            50% { box-shadow: 0 0 40px rgba(204, 255, 0, 0.3); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes animStar {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-2000px); }
+        }
+        @property --gradient-angle {
+            syntax: "<angle>";
+            initial-value: 0deg;
+            inherits: false;
+        }
+        @keyframes border-spin {
+            from { --gradient-angle: 0deg; }
+            to { --gradient-angle: 360deg; }
+        }
+
+        .animate-fade-up {
+            opacity: 0;
+            animation: fade-in-up 0.7s ease-out forwards;
+        }
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+
+        /* Selection */
+        ::selection {
+            background: #ccff00;
+            color: #000;
+        }
+
+        /* Stars */
+        .stars-1 {
+            box-shadow:
+                134px 124px rgba(204,255,0,0.6),
+                454px 345px rgba(16,185,129,0.5),
+                676px 12px rgba(204,255,0,0.4),
+                900px 800px rgba(16,185,129,0.3),
+                200px 600px rgba(204,255,0,0.5),
+                800px 200px rgba(16,185,129,0.4),
+                50px 400px rgba(204,255,0,0.3),
+                600px 900px rgba(16,185,129,0.5);
+        }
+        .stars-2 {
+            box-shadow:
+                83px 256px rgba(204,255,0,0.4),
+                389px 134px rgba(16,185,129,0.3),
+                256px 490px rgba(204,255,0,0.5),
+                700px 300px rgba(16,185,129,0.4);
+        }
+
+        /* Card style */
+        .link-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            background: rgba(24, 24, 27, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .link-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(204, 255, 0, 0.2);
+        }
+        .link-card:active {
+            transform: scale(0.98);
+        }
+
+        /* Arrow animation */
+        .link-card .arrow-icon {
+            transition: transform 0.3s ease;
+        }
+        .link-card:hover .arrow-icon {
+            transform: translateX(4px);
+        }
+
+        /* Shiny CTA */
+        .shiny-cta {
+            --gradient-angle: 0deg;
+            position: relative;
+            overflow: hidden;
+            border-radius: 9999px;
+            padding: 0.875rem 2rem;
+            background:
+                linear-gradient(#0a0a0a, #0a0a0a) padding-box,
+                conic-gradient(from var(--gradient-angle), transparent 0%, #ccff00 5%, #10b981 15%, #ccff00 30%, transparent 40%, transparent 100%) border-box;
+            border: 2px solid transparent;
+            cursor: pointer;
+            isolation: isolate;
+            animation: border-spin 2.5s linear infinite;
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #ccff00, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Subtle grid */
+        .bg-grid {
+            background-image:
+                linear-gradient(rgba(204,255,0,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(204,255,0,0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
+        }
+
+        /* Logo text stroke */
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(204, 255, 0, 0.08);
+            color: transparent;
+        }
+
+        /* Smooth scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Touch feedback for mobile */
+        @media (hover: none) {
+            .link-card:active {
+                transform: scale(0.97);
+            }
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-inter min-h-screen relative overflow-x-hidden">
+
+    <!-- Global Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#050a00] via-black to-black"></div>
+        <div class="absolute top-0 left-0 w-[1px] h-[1px] bg-transparent stars-1 animate-[animStar_60s_linear_infinite]"></div>
+        <div class="absolute top-0 left-0 w-[2px] h-[2px] bg-transparent stars-2 animate-[animStar_90s_linear_infinite]"></div>
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#ccff00]/[0.04] rounded-full blur-[150px]"></div>
+        <div class="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-[400px] h-[400px] bg-[#10b981]/[0.03] rounded-full blur-[120px]"></div>
+        <div class="absolute inset-0 bg-grid"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-lg mx-auto px-5 py-12 pb-20">
+
+        <!-- Profile / Brand Header -->
+        <header class="text-center mb-10 animate-fade-up" style="animation-delay: 0.05s;">
+            <!-- Logo -->
+            <div class="flex justify-center mb-2">
+                <svg viewBox="0 0 192 62" class="w-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- O with squircle/rounded-square shape -->
+                    <rect x="3" y="3" width="46" height="46" rx="12" stroke="white" stroke-width="5.5" fill="none"/>
+                    <!-- M -->
+                    <path d="M62 51V3h7l19 33 19-33h7v48h-6V14l-16 28h-4L72 14v37h-10z" fill="white"/>
+                    <!-- N -->
+                    <path d="M128 51V3h6l25 35V3h6v48h-6l-25-35v35h-6z" fill="white"/>
+                    <!-- I -->
+                    <path d="M178 51V3h6v48h-6z" fill="white"/>
+                </svg>
+            </div>
+            <p class="text-[11px] font-light uppercase tracking-[0.35em] text-zinc-400 mb-5">
+                Inteligência Comercial
+            </p>
+
+            <!-- Tagline -->
+            <div class="max-w-sm mx-auto space-y-3">
+                <p class="text-base text-zinc-400 leading-relaxed">
+                    Sua empresa ainda não usa <span class="text-[#ccff00] font-medium">Inteligência Artificial</span>?
+                </p>
+                <p class="text-[15px] text-zinc-200 font-medium leading-relaxed">
+                    Uma I.A. que <span class="text-[#ccff00]">atende</span>, <span class="text-[#10b981]">vende</span>, faz <span class="text-[#ccff00]">follow-ups personalizados</span>, ouve e envia áudios, agenda, remarca e muito mais. Tudo isso no <span class="text-[#10b981]">piloto automático</span> e 100% humanizada.
+                </p>
+                <p class="text-sm text-zinc-500">
+                    Pare de perder clientes. Comece a escalar.
+                </p>
+            </div>
+        </header>
+
+        <!-- Status Badge -->
+        <div class="flex justify-center mb-8 animate-fade-up" style="animation-delay: 0.15s;">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ccff00] opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-[#ccff00]"></span>
+                </span>
+                <span class="text-xs font-medium text-[#ccff00]/90 tracking-wide font-manrope">
+                    Vagas limitadas para Março 2026
+                </span>
+            </div>
+        </div>
+
+        <!-- Links / Cards -->
+        <div class="space-y-4">
+
+            <!-- Card 1: Consultorio Medico -->
+            <a href="https://www.omniinteligenciacomercial.com/consultoriomedico" target="_blank" rel="noopener noreferrer"
+               class="link-card block p-5 backdrop-blur-sm animate-fade-up"
+               style="animation-delay: 0.2s;">
+
+                <div class="relative z-10 flex items-start gap-4">
+                    <div class="shrink-0 w-12 h-12 bg-[#ccff00]/10 border border-[#ccff00]/20 rounded-xl flex items-center justify-center">
+                        <iconify-icon icon="lucide:stethoscope" class="w-6 h-6 text-[#ccff00]"></iconify-icon>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            <h3 class="text-base font-bold text-white font-manrope">I.A. para Médicos</h3>
+                            <span class="px-2 py-0.5 bg-[#ccff00]/10 border border-[#ccff00]/20 rounded-full text-[10px] font-bold uppercase tracking-wider text-[#ccff00]">Novo</span>
+                        </div>
+                        <p class="text-sm text-zinc-400 leading-relaxed">
+                            Automatize agendamentos, reduza faltas e atraia pacientes particulares no piloto automático.
+                        </p>
+                    </div>
+                    <div class="shrink-0 self-center">
+                        <iconify-icon icon="lucide:arrow-right" class="arrow-icon w-5 h-5 text-zinc-600"></iconify-icon>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 2: Clinicas de Estetica -->
+            <a href="https://www.omniinteligenciacomercial.com/clinicas" target="_blank" rel="noopener noreferrer"
+               class="link-card block p-5 backdrop-blur-sm animate-fade-up"
+               style="animation-delay: 0.3s;">
+
+                <div class="relative z-10 flex items-start gap-4">
+                    <div class="shrink-0 w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center justify-center">
+                        <iconify-icon icon="lucide:sparkles" class="w-6 h-6 text-emerald-400"></iconify-icon>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            <h3 class="text-base font-bold text-white font-manrope">Clínicas de Estética</h3>
+                        </div>
+                        <p class="text-sm text-zinc-400 leading-relaxed">
+                            Lote sua agenda com leads qualificados. I.A. que converte seguidores em pacientes reais.
+                        </p>
+                    </div>
+                    <div class="shrink-0 self-center">
+                        <iconify-icon icon="lucide:arrow-right" class="arrow-icon w-5 h-5 text-zinc-600"></iconify-icon>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 3: Advogados -->
+            <a href="https://www.omniinteligenciacomercial.com" target="_blank" rel="noopener noreferrer"
+               class="link-card block p-5 backdrop-blur-sm animate-fade-up"
+               style="animation-delay: 0.4s;">
+
+                <div class="relative z-10 flex items-start gap-4">
+                    <div class="shrink-0 w-12 h-12 bg-[#ccff00]/10 border border-[#ccff00]/20 rounded-xl flex items-center justify-center">
+                        <iconify-icon icon="lucide:scale" class="w-6 h-6 text-[#ccff00]/80"></iconify-icon>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            <h3 class="text-base font-bold text-white font-manrope">Escritórios de Advocacia</h3>
+                        </div>
+                        <p class="text-sm text-zinc-400 leading-relaxed">
+                            Capte clientes de alto valor com funis inteligentes. Posicione seu escritório como autoridade digital.
+                        </p>
+                    </div>
+                    <div class="shrink-0 self-center">
+                        <iconify-icon icon="lucide:arrow-right" class="arrow-icon w-5 h-5 text-zinc-600"></iconify-icon>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card 4: Todo tipo de empresa -->
+            <a href="https://www.omniinteligenciacomercial.com/geral" target="_blank" rel="noopener noreferrer"
+               class="link-card block p-5 backdrop-blur-sm animate-fade-up"
+               style="animation-delay: 0.5s;">
+
+                <div class="relative z-10 flex items-start gap-4">
+                    <div class="shrink-0 w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center justify-center">
+                        <iconify-icon icon="lucide:building-2" class="w-6 h-6 text-emerald-400/80"></iconify-icon>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            <h3 class="text-base font-bold text-white font-manrope">Sua Empresa Aqui</h3>
+                            <span class="px-2 py-0.5 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-[10px] font-bold uppercase tracking-wider text-emerald-400">Popular</span>
+                        </div>
+                        <p class="text-sm text-zinc-400 leading-relaxed">
+                            Não importa seu nicho. Se você vende, a I.A. pode vender mais por você. Veja como.
+                        </p>
+                    </div>
+                    <div class="shrink-0 self-center">
+                        <iconify-icon icon="lucide:arrow-right" class="arrow-icon w-5 h-5 text-zinc-600"></iconify-icon>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Social Proof Mini -->
+        <div class="mt-8 animate-fade-up" style="animation-delay: 0.6s;">
+            <div class="flex items-center justify-center gap-3 px-4 py-3 rounded-xl bg-white/[0.02] border border-white/[0.05]">
+                <div class="flex -space-x-2">
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#ccff00]/30 to-emerald-500/30 border-2 border-black flex items-center justify-center">
+                        <iconify-icon icon="lucide:user" class="w-3 h-3 text-zinc-400"></iconify-icon>
+                    </div>
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-500/30 to-[#ccff00]/30 border-2 border-black flex items-center justify-center">
+                        <iconify-icon icon="lucide:user" class="w-3 h-3 text-zinc-400"></iconify-icon>
+                    </div>
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#ccff00]/20 to-emerald-500/20 border-2 border-black flex items-center justify-center">
+                        <iconify-icon icon="lucide:user" class="w-3 h-3 text-zinc-400"></iconify-icon>
+                    </div>
+                </div>
+                <p class="text-xs text-zinc-500">
+                    <span class="text-zinc-300 font-semibold">+500 empresas</span> já usam a OMNI
+                </p>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="mt-10 text-center animate-fade-up" style="animation-delay: 0.7s;">
+            <p class="text-sm text-zinc-500 mb-4">Quer falar direto com a gente?</p>
+            <a href="https://wa.me/558194648829?text=Ol%C3%A1!%20Vim%20do%20instagram%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Omni." target="_blank" rel="noopener noreferrer"
+               class="shiny-cta inline-flex group">
+                <span class="relative z-10 flex items-center gap-2 text-white font-semibold text-sm">
+                    <iconify-icon icon="lucide:message-circle" class="w-4 h-4"></iconify-icon>
+                    Falar no WhatsApp
+                    <iconify-icon icon="lucide:arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></iconify-icon>
+                </span>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center animate-fade-up" style="animation-delay: 0.8s;">
+            <div class="flex justify-center gap-6 mb-6">
+                <a href="#" class="w-9 h-9 bg-white/[0.04] border border-white/[0.08] rounded-lg flex items-center justify-center text-zinc-500 hover:text-[#ccff00] hover:border-[#ccff00]/30 transition-all">
+                    <iconify-icon icon="lucide:instagram" class="w-4 h-4"></iconify-icon>
+                </a>
+                <a href="#" class="w-9 h-9 bg-white/[0.04] border border-white/[0.08] rounded-lg flex items-center justify-center text-zinc-500 hover:text-[#ccff00] hover:border-[#ccff00]/30 transition-all">
+                    <iconify-icon icon="lucide:linkedin" class="w-4 h-4"></iconify-icon>
+                </a>
+                <a href="#" class="w-9 h-9 bg-white/[0.04] border border-white/[0.08] rounded-lg flex items-center justify-center text-zinc-500 hover:text-[#ccff00] hover:border-[#ccff00]/30 transition-all">
+                    <iconify-icon icon="lucide:globe" class="w-4 h-4"></iconify-icon>
+                </a>
+            </div>
+
+            <!-- Big Footer Text -->
+            <div class="overflow-hidden py-4 opacity-10 pointer-events-none select-none">
+                <h2 class="text-[18vw] sm:text-[80px] leading-none font-extrabold font-manrope tracking-tighter text-stroke">OMNI</h2>
+            </div>
+
+            <p class="text-[10px] uppercase tracking-[0.2em] text-zinc-700">
+                &copy; 2026 OMNI Inteligência Comercial. Todos os direitos reservados.
+            </p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
